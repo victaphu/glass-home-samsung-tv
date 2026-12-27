@@ -25,14 +25,23 @@ if [ ! -f "$PWFILE" ]; then
 fi
 
 echo "==> 1/4 Author certificate (a Samsung sign-in will open in your browser; log in, then come back)…"
-node "$CERTCLI" generate-samsung-author \
-  --profile-name "$PROFILE" --identity "Glass Home" \
-  --country "$COUNTRY" --password-file "$PWFILE"
+# The certificate tool never overwrites, so keep any certificate already there.
+if [ -f "$CERT_DIR/author.p12" ]; then
+  echo "    Already there; keeping it."
+else
+  node "$CERTCLI" generate-samsung-author \
+    --profile-name "$PROFILE" --identity "Glass Home" \
+    --country "$COUNTRY" --password-file "$PWFILE"
+fi
 
 echo "==> 2/4 Distributor certificate for DUID $DUID …"
-node "$CERTCLI" generate-samsung-distributor \
-  --profile-name "$PROFILE" --duid-list "$DUID" \
-  --privilege Public --password-file "$PWFILE"
+if [ -f "$CERT_DIR/distributor.p12" ]; then
+  echo "    Already there; keeping it. (New TV or expired? Move distributor.* out of $CERT_DIR first.)"
+else
+  node "$CERTCLI" generate-samsung-distributor \
+    --profile-name "$PROFILE" --duid-list "$DUID" \
+    --privilege Public --password-file "$PWFILE"
+fi
 
 echo "==> 3/4 Registering the certificates with the tizen CLI …"
 cp "$CA_DIR/vd_tizen_dev_public2.crt" "$CERT_DIR/"
