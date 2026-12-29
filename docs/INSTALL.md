@@ -79,8 +79,8 @@ A plain Tizen developer certificate won't install on recent Samsung TVs; you
 need a Samsung one listing your TV's device ID. It's free.
 
 The quick way is one command, which makes the password, both certificates and
-registers them (a Samsung sign-in opens in your browser; pass your 2-letter
-country code, default `IN`):
+registers them (a Samsung sign-in opens in your browser). Replace `US` with your
+2-letter country code:
 
 ```sh
 bash scripts/make-cert.sh US
