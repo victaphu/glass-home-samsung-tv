@@ -78,6 +78,16 @@ ID (DUID), something like `ABCDEFGHIJ123`. Put it in `scripts/tizen-env.sh` as
 A plain Tizen developer certificate won't install on recent Samsung TVs; you
 need a Samsung one listing your TV's device ID. It's free.
 
+The quick way is one command, which makes the password, both certificates and
+registers them (a Samsung sign-in opens in your browser). Replace `US` with your
+2-letter country code:
+
+```sh
+bash scripts/make-cert.sh US
+```
+
+Or do the same steps by hand:
+
 ```sh
 . scripts/tizen-env.sh
 mkdir -p ~/.glass-home-secrets && chmod 700 ~/.glass-home-secrets
